@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IP Security Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="page-header">
+
+        <h1>IP Security Dashboard</h1>
+
+        <p class="subtitle">
+            Passive IP metadata analysis and search statistics.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navigation">
+
+        <a
+            href="{{ url_for('index') }}"
+            class="nav-link"
+        >
+            Search IP
+        </a>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="nav-link active"
+        >
+            Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         MAIN STATISTICS
+    ====================================================== -->
+
+    <section class="dashboard-grid">
+
+
+        <div class="dashboard-card">
+
+            <span>Total Searches</span>
+
+            <strong>
+                {{ total_searches }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Unique IPs</span>
+
+            <strong>
+                {{ unique_ips }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Unique Countries</span>
+
+            <strong>
+                {{ unique_countries }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Public IPv4</span>
+
+            <strong>
+                {{ public_ipv4 }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Public IPv6</span>
+
+            <strong>
+                {{ public_ipv6 }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Private IP</span>
+
+            <strong>
+                {{ private_ips }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Loopback</span>
+
+            <strong>
+                {{ loopback_ips }}
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <span>Reserved</span>
+
+            <strong>
+                {{ reserved_ips }}
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RISK STATISTICS
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>Risk Statistics</h2>
+
+        {% if risk_stats %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Risk Level</th>
+                        <th>Count</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in risk_stats %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.risk_level }}
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No risk statistics available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         IP TYPE DISTRIBUTION
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>IP Type Distribution</h2>
+
+        {% if ip_type_stats %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>IP Type</th>
+                        <th>Count</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in ip_type_stats %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.ip_type }}
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No IP type statistics available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         TOP COUNTRIES
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>Top Countries</h2>
+
+        {% if countries %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Country</th>
+                        <th>Searches</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in countries %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.country }}
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No country statistics available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         MOST SEARCHED IPs
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>Most Searched IP Addresses</h2>
+
+        {% if most_searched_ips %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>IP Address</th>
+                        <th>Searches</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in most_searched_ips %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.ip_address }}
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No IP statistics available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         SEARCH ACTIVITY
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>Search Activity</h2>
+
+        {% if search_activity %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Searches</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in search_activity %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.search_date }}
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No search activity available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         RECENT SEARCHES
+    ====================================================== -->
+
+    <section class="dashboard-section">
+
+        <h2>Recent Searches</h2>
+
+        {% if recent_searches %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>IP</th>
+                        <th>Type</th>
+                        <th>Risk</th>
+                        <th>Country</th>
+                        <th>City</th>
+                        <th>ISP</th>
+                        <th>Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in recent_searches %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.ip_address }}
+                        </td>
+
+                        <td>
+                            {{ item.ip_type or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.risk_level or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.country or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.city or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.isp or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.searched_at }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No searches available.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         CLEAR HISTORY
+    ====================================================== -->
+
+    <section class="clear-section">
+
+        <form
+            method="POST"
+            action="{{ url_for('clear_history') }}"
+            onsubmit="return confirm('Clear all search history?');"
+        >
+
+            <button
+                type="submit"
+                class="danger-button"
+            >
+                Clear Search History
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        This dashboard displays statistics generated from
+        searches performed through this application.
+
+        <br><br>
+
+        No network scanning, exploitation, or intrusion testing
+        is performed by this application.
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+/* =========================================================
+   IP INFORMATION FINDER
+   GREEN CYBER SECURITY THEME
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #07130d;
+    color: #e8fff1;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1 {
+    color: #39ff88;
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    color: #39ff88;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #9dffbe;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9bb7a5;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #07130d;
+    background: #39ff88;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.navigation a:hover {
+    background: #7dffad;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(57, 255, 136, 0.35);
+}
+
+
+/* =========================================================
+   SEARCH FORM
+   ========================================================= */
+
+form {
+    display: flex;
+    gap: 12px;
+    max-width: 750px;
+    margin: 0 auto 30px auto;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 14px 16px;
+    background: #0c2115;
+    border: 1px solid #245b38;
+    border-radius: 8px;
+    color: #e8fff1;
+    font-size: 16px;
+    outline: none;
+}
+
+input[type="text"]::placeholder {
+    color: #72917d;
+}
+
+input[type="text"]:focus {
+    border-color: #39ff88;
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.18);
+}
+
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #39ff88;
+    color: #07130d;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #7dffad;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(57, 255, 136, 0.35);
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.error {
+    background: #281313;
+    border: 1px solid #ff5c5c;
+    color: #ff9b9b;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   RESULT CARD
+   ========================================================= */
+
+.result {
+    background: #0b1d13;
+    border: 1px solid #245b38;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.result p {
+    padding: 8px 0;
+    border-bottom: 1px solid #173522;
+    color: #c8dfcf;
+}
+
+.result p:last-child {
+    border-bottom: none;
+}
+
+.result strong {
+    color: #8dffb3;
+}
+
+
+/* =========================================================
+   IP TYPE
+   ========================================================= */
+
+.ip-type {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.ip-type.public {
+    background: #123d25;
+    color: #39ff88;
+    border: 1px solid #287a49;
+}
+
+.ip-type.private {
+    background: #3d3512;
+    color: #ffe66d;
+    border: 1px solid #806f20;
+}
+
+.ip-type.loopback {
+    background: #302015;
+    color: #ffb36b;
+    border: 1px solid #82542b;
+}
+
+.ip-type.reserved {
+    background: #321a32;
+    color: #e49aff;
+    border: 1px solid #713d73;
+}
+
+
+/* =========================================================
+   SECURITY ASSESSMENT
+   ========================================================= */
+
+.risk-assessment {
+    background: #0a2817;
+    border-left: 4px solid #39ff88;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.risk-assessment h3 {
+    color: #39ff88;
+}
+
+.risk-assessment p {
+    border: none;
+    padding: 5px 0;
+}
+
+.risk-assessment strong {
+    color: #b7ffce;
+}
+
+
+/* =========================================================
+   HISTORY / DASHBOARD SECTIONS
+   ========================================================= */
+
+.history,
+.dashboard-section {
+    background: #0b1d13;
+    border: 1px solid #245b38;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+.history h2,
+.dashboard-section h2 {
+    color: #39ff88;
+}
+
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #123d25;
+    color: #8dffb3;
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #2d7145;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #173522;
+    color: #c8dfcf;
+}
+
+tbody tr:hover {
+    background: #102b1b;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    background: #0b1d13;
+    border: 1px solid #245b38;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.dashboard-card:hover {
+    border-color: #39ff88;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(57, 255, 136, 0.10);
+}
+
+.dashboard-card h3 {
+    color: #9dffbe;
+    font-size: 15px;
+}
+
+.dashboard-card p {
+    color: #39ff88;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    text-align: center;
+    color: #668273;
+    font-size: 13px;
+    margin: 30px 0 10px 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .history,
+    .dashboard-section {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        text-align: center;
+    }
+}

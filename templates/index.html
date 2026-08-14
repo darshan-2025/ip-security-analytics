@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IP Information Finder</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="page-header">
+
+        <h1>IP Information Finder</h1>
+
+        <p class="subtitle">
+            Enter an IP address to view publicly available information.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navigation">
+
+        <a
+            href="{{ url_for('index') }}"
+            class="nav-link active"
+        >
+            Search IP
+        </a>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="nav-link"
+        >
+            Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         SEARCH
+    ====================================================== -->
+
+    <section class="search-card">
+
+        <form method="POST">
+
+            <label for="ip">
+                IP Address
+            </label>
+
+            <div class="search-row">
+
+                <input
+                    id="ip"
+                    type="text"
+                    name="ip"
+                    placeholder="Example: 8.8.8.8 or 2001:4860:4860::8888"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Find Information
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================================
+         ERROR
+    ====================================================== -->
+
+    {% if error %}
+
+    <div class="error">
+
+        <strong>Notice:</strong>
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         IP RESULT
+    ====================================================== -->
+
+    {% if result %}
+
+    <section class="result">
+
+        <div class="section-title">
+
+            <h2>IP Information</h2>
+
+        </div>
+
+
+        <div class="result-grid">
+
+
+            <div class="info-item">
+
+                <span>IP Address</span>
+
+                <strong>
+                    {{ result.query }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>IP Type</span>
+
+                <strong
+                    class="ip-badge
+                    {% if ip_type == 'Public IPv4' %}
+                        public
+                    {% elif ip_type == 'Public IPv6' %}
+                        public
+                    {% elif ip_type == 'Private' %}
+                        private
+                    {% elif ip_type == 'Loopback' %}
+                        loopback
+                    {% elif ip_type == 'Reserved' %}
+                        reserved
+                    {% endif %}
+                    "
+                >
+                    {{ ip_type }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Country</span>
+
+                <strong>
+                    {{ result.country or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Country Code</span>
+
+                <strong>
+                    {{ result.countryCode or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Region</span>
+
+                <strong>
+                    {{ result.regionName or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>City</span>
+
+                <strong>
+                    {{ result.city or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Postal Code</span>
+
+                <strong>
+                    {{ result.zip or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Latitude</span>
+
+                <strong>
+                    {{ result.lat or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Longitude</span>
+
+                <strong>
+                    {{ result.lon or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Timezone</span>
+
+                <strong>
+                    {{ result.timezone or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>ISP</span>
+
+                <strong>
+                    {{ result.isp or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>Organization</span>
+
+                <strong>
+                    {{ result.org or "N/A" }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>ASN</span>
+
+                <strong>
+                    {{ result.as or "N/A" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SECURITY ASSESSMENT
+        ================================================== -->
+
+        {% if risk %}
+
+        <div class="risk-assessment">
+
+            <h3>Security Assessment</h3>
+
+            <p>
+
+                <strong>
+                    Risk Level:
+                </strong>
+
+                {{ risk.level }}
+
+            </p>
+
+            <p>
+
+                <strong>
+                    Assessment:
+                </strong>
+
+                {{ risk.reason }}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         RECENT SEARCHES
+    ====================================================== -->
+
+    <section class="history">
+
+        <div class="section-title">
+
+            <h2>Recent Searches</h2>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="small-link"
+            >
+                View Dashboard
+            </a>
+
+        </div>
+
+
+        {% if history %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>IP</th>
+                        <th>Type</th>
+                        <th>Risk</th>
+                        <th>Country</th>
+                        <th>City</th>
+                        <th>ISP</th>
+                        <th>Time</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for item in history %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.ip_address }}
+                        </td>
+
+                        <td>
+                            {{ item.ip_type or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.risk_level or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.country or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.city or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.isp or "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ item.searched_at }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No searches yet.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        This application uses publicly available IP metadata.
+        It does not perform network scanning or intrusion testing.
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>
