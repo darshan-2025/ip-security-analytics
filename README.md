@@ -325,16 +325,4 @@ This project is intended for educational, defensive, and authorized security res
 The information displayed by the application is based on publicly available IP metadata and should not be treated as definitive proof of malicious activity.
 
 
-
-\## Author
-
-
-
-\*\*Darshan Gowda M G\*\*
-
-
-
-GitHub: https://github.com/darshan-2025
-
-
-
+\
